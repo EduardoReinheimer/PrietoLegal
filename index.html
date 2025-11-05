@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prieto Legal - Estudio de Abogados Fintech y Tecnología Legal</title>
+    <style>
+        :root {
+            --color-primary: #0f172a;
+            --color-primary-light: #1e293b;
+            --color-accent: #3b82f6;
+            --color-accent-hover: #2563eb;
+            --color-text: #0f172a;
+            --color-text-light: #64748b;
+            --color-bg: #ffffff;
+            --color-bg-alt: #f8fafc;
+            --color-border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text);
+            background: var(--color-bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 20px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: none;
+        }
+
+        .nav-cta {
+            background: var(--color-accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--color-accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            margin-top: 80px;
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--color-accent);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid #dbeafe;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            color: var(--color-primary);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--color-accent) 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--color-text-light);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--color-primary);
+            padding: 16px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            border: 2px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section-alt {
+            background: var(--color-bg-alt);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--color-accent);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--color-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-accent);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            color: var(--color-accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .service-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--color-primary);
+        }
+
+        .service-description {
+            color: var(--color-text-light);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .expertise-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+        }
+
+        .expertise-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--color-accent);
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .expertise-text {
+            font-size: 15px;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: white;
+            text-align: center;
+            border-radius: 24px;
+            padding: 60px 20px;
+            margin: 0 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            color: var(--color-accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+        }
+
+        .contact-label {
+            font-size: 13px;
+            color: var(--color-text-light);
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .footer {
+            background: var(--color-primary);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .expertise-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav-menu {
+                display: flex;
+                gap: 32px;
+                align-items: center;
+            }
+
+            .nav-link {
+                color: var(--color-text);
+                text-decoration: none;
+                font-weight: 500;
+                font-size: 15px;
+                transition: color 0.2s ease;
+            }
+
+            .nav-link:hover {
+                color: var(--color-accent);
+            }
+
+            .hero h1 {
+                font-size: 64px;
+            }
+
+            .hero p {
+                font-size: 22px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">Prieto Legal</div>
+            <div class="nav-menu">
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#experiencia" class="nav-link">Experiencia</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </div>
+            <a href="#contacto" class="nav-cta">Agendar Consulta</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-badge">🏆 Especialistas en Derecho Fintech</div>
+            <h1>
+                Asesoría Legal para el <span class="hero-gradient">Futuro Financiero</span>
+            </h1>
+            <p>
+                Estudio jurídico especializado en fintech, criptoactivos, open banking y tecnología financiera. Soluciones legales innovadoras para empresas del sector financiero digital.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contacto" class="btn-primary">
+                    Consulta Gratuita
+                    <span>→</span>
+                </a>
+                <a href="#servicios" class="btn-secondary">Nuestros Servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Nuestros Servicios</div>
+                <h2 class="section-title">Soluciones Jurídicas Especializadas</h2>
+                <p class="section-subtitle">
+                    Asesoramiento integral para empresas fintech, startups financieras y proyectos de innovación tecnológica
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏦</div>
+                    <h3 class="service-title">Open Banking & APIs</h3>
+                    <p class="service-description">
+                        Cumplimiento normativo para plataformas open banking, integración de APIs financieras y asesoría en ecosistemas BaaS.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">₿</div>
+                    <h3 class="service-title">Criptoactivos & Blockchain</h3>
+                    <p class="service-description">
+                        Estructuración legal de exchanges, tokenización de activos, smart contracts y compliance en criptomonedas.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💳</div>
+                    <h3 class="service-title">Medios de Pago Digital</h3>
+                    <p class="service-description">
+                        Licenciamiento de instituciones de pago, wallets digitales, PSP y soluciones de pagos electrónicos.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔒</div>
+                    <h3 class="service-title">Compliance & GDPR</h3>
+                    <p class="service-description">
+                        Cumplimiento normativo financiero, protección de datos, KYC/AML y auditorías regulatorias.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3 class="service-title">Inversión & Crowdfunding</h3>
+                    <p class="service-description">
+                        Asesoría para plataformas de crowdfunding, robo-advisors, wealth tech y servicios de inversión digital.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚖️</div>
+                    <h3 class="service-title">Regulatorio & Licencias</h3>
+                    <p class="service-description">
+                        Obtención de licencias bancarias, registros ante reguladores y navegación del marco normativo financiero.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="experiencia">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Experiencia</div>
+                <h2 class="section-title">Expertos en Derecho Fintech</h2>
+                <p class="section-subtitle">
+                    Más de una década asesorando a las principales empresas fintech de la región
+                </p>
+            </div>
+
+            <div class="expertise-grid">
+                <div class="expertise-item">
+                    <div class="expertise-icon">✓</div>
+                    <div class="expertise-text">Licencias bancarias y autorizaciones regulatorias</div>
+                </div>
+                <div class="expertise-item">
+                    <div class="expertise-icon">✓</div>
+                    <div class="expertise-text">Estructuración de operaciones fintech complejas</div>
+                </div>
+                <div class="expertise-item">
+                    <div class="expertise-icon">✓</div>
+                    <div class="expertise-text">Asesoría en ICOs, STOs y emisión de tokens</div>
+                </div>
+                <div class="expertise-item">
+                    <div class="expertise-icon">✓</div>
+                    <div class="expertise-text">Compliance con regulación financiera internacional</div>
+                </div>
+                <div class="expertise-item">
+                    <div class="expertise-icon">✓</div>
+                    <div class="expertise-text">Contratos tecnológicos y licenciamiento de software</div>
+                </div>
+                <div class="expertise-item">
+                    <div class="expertise-icon">✓</div>
+                    <div class="expertise-text">Litigio especializado en innovación financiera</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2>¿Listo para Impulsar tu Proyecto Fintech?</h2>
+                <p>
+                    Agenda una consulta inicial sin costo y descubre cómo podemos ayudarte a navegar el ecosistema regulatorio financiero
+                </p>
+                <a href="#contacto" class="btn-primary" style="background: white; color: var(--color-primary);">
+                    Agendar Consulta Gratuita
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="contacto">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Contacto</div>
+                <h2 class="section-title">Hablemos de tu Proyecto</h2>
+                <p class="section-subtitle">
+                    Estamos disponibles para atender tus consultas y diseñar soluciones jurídicas a medida
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">contacto@prietolegal.com</div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-label">Teléfono</div>
+                    <div class="contact-value">+34 91 XXX XX XX</div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <div class="contact-label">LinkedIn</div>
+                    <div class="contact-value">linkedin.com/prietolegal</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Prieto Legal</h3>
+                <p>
+                    Estudio jurídico especializado en derecho fintech, criptoactivos y tecnología financiera. Soluciones legales innovadoras para el futuro del sector financiero.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Prieto Legal - Estudio de Abogados. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        const nav = document.querySelector('.nav');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
